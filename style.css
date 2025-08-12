@@ -1,0 +1,121 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap");
+
+body {
+  background-color: #0d0d0d;
+  font-family: "Orbitron", sans-serif;
+  color: #00fff7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.title {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #00fff7, 0 0 20px #00fff7;
+}
+
+.board-container {
+  position: relative;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  gap: 15px;
+  position: relative;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  background: #1a1a1a;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00fff7;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.cell:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px #00fff7, 0 0 40px #00fff7;
+}
+
+.x,
+.o {
+  animation: glow 0.4s ease-in-out;
+}
+
+.x {
+  color: #ff007f;
+  text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f;
+}
+
+.o {
+  color: #39ff14;
+  text-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14;
+}
+
+@keyframes glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.status {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  text-shadow: 0 0 10px #00fff7;
+}
+
+.restart {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: none;
+  border: 2px solid #00fff7;
+  color: #00fff7;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 15px #00fff7;
+}
+
+.restart:hover {
+  background: #00fff7;
+  color: #0d0d0d;
+  box-shadow: 0 0 25px #00fff7, 0 0 45px #00fff7;
+}
+
+.cell.win {
+  animation: winEffect 0.7s infinite alternate;
+  box-shadow: 0 0 25px #ffff00, 0 0 45px #ff0, 0 0 80px #ff0;
+  transform: scale(1.1);
+  z-index: 1;
+}
+
+@keyframes winEffect {
+  0% {
+    transform: scale(1.1) rotate(0deg);
+    filter: brightness(1);
+  }
+  100% {
+    transform: scale(1.2) rotate(2deg);
+    filter: brightness(1.5);
+  }
+}
+
+/* .win-line styles removed */
